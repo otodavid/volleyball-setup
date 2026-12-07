@@ -1,12 +1,18 @@
-type Role = "admin" | "player"
+import { Lock } from "lucide-react"
+import { Badge } from "./ui/badge"
 
+type RoleType = "admin" | "player"
 interface Content {
   heading: string
   description: string
   badge: string
 }
 
-const WelcomeMessage: Record<Role, Content> = {
+interface Role {
+  role: RoleType
+}
+
+const WelcomeMessage: Record<RoleType, Content> = {
   admin: {
     heading: "Run the next game.",
     description:
@@ -21,15 +27,22 @@ const WelcomeMessage: Record<Role, Content> = {
   },
 }
 
-export const WelcomeBanner = () => {
+export const WelcomeBanner = ({ role }: Role) => {
   return (
     <div>
       <p className="flex items-center gap-2">
         <span className="h-px w-7 bg-muted-foreground" />{" "}
-        {WelcomeMessage["admin"].badge}
+        {WelcomeMessage[role].badge}
       </p>
-      <h1>{WelcomeMessage["admin"].heading}</h1>
-      <p>{WelcomeMessage["admin"].description}</p>
+      <h1>{WelcomeMessage[role].heading}</h1>
+      <p>{WelcomeMessage[role].description}</p>
+
+      {role === "admin" && (
+        <Badge>
+          <Lock />
+          <span>Skill ratings are private</span>
+        </Badge>
+      )}
     </div>
   )
 }

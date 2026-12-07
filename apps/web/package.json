@@ -12,13 +12,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@volleyball/types": "workspace:*",
     "@base-ui/react": "^1.9.0",
     "@clerk/react": "^6.18.8",
+    "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
     "@tailwindcss/vite": "^4",
     "@tanstack/react-query": "^5.107.1",
+    "@volleyball/types": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.72.0",

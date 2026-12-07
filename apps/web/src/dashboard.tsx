@@ -1,10 +1,9 @@
 import { Show, SignOutButton, useAuth, useUser } from "@clerk/react"
 import { Button } from "./components/ui/button"
-import { WelcomeBanner } from "./components/WelcomeBanner"
-import { GameDetail } from "./components/GameDetail"
 import { useQuery } from "@tanstack/react-query"
 import { getMe } from "./api/users"
 import { Navigate } from "react-router"
+import { AdminDashboard } from "./components/AdminDashboard"
 
 export const Dashboard = () => {
   const { user, isSignedIn, isLoaded } = useUser()
@@ -40,17 +39,13 @@ export const Dashboard = () => {
 
   return (
     <div>
-      {query.data.isAdmin ? <p>This is admin</p> : <p>This is regular user</p>}
+      {query.data.isAdmin ? <AdminDashboard /> : <p>This is regular user</p>}
 
       <Show when={"signed-in"}>
         <SignOutButton>
           <Button className="w-full appearance-none">Sign out</Button>
         </SignOutButton>
       </Show>
-
-      <WelcomeBanner />
-
-      <GameDetail />
     </div>
   )
 }
